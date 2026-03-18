@@ -30,6 +30,18 @@ public class ReviewFacade {
                 .build();
     }
 
+    public ReviewResponse getReviewByIdForUserId(Long id, Long userId) {
+        Review review = reviewService.getReviewById(id);
+        if(review.getUser().getId() != userId){return null;}
+        return ReviewResponse.builder()
+                .id(review.getId())
+                .movieTitle(review.getMovieTitle())
+                .reviewText(review.getReviewText())
+                .rating(review.getRating())
+                .reviewDate(review.getCreated())
+                .build();
+    }
+
     public ReviewResponse updateReview(Long id, UpdateReviewRequest updateReviewRequest) {
         Review review = reviewService.getReviewById(id);
         review.setReviewText(updateReviewRequest.getReviewText());

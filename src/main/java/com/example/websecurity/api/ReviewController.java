@@ -37,6 +37,9 @@ public class ReviewController {
         }
         log.info("Review Controller: User {} requested a review with id {}", user.getEmail(), reviewId);
         ReviewResponse reviewResponse = reviewFacade.getReviewById(reviewId);
+        if(reviewResponse == null){
+            return ResponseEntity.badRequest().build();
+        }
         return ResponseEntity.ok(reviewResponse);
     }
 
@@ -53,6 +56,9 @@ public class ReviewController {
             return ResponseEntity.badRequest().build();
         }
         log.info("Review Controller: User {} requested an update for review with id {}", user.getEmail(), reviewId);
+        if(reviewFacade.getReviewByIdForUserId(reviewId, user.getId()) == null){
+            return ResponseEntity.badRequest().build();
+        }
         ReviewResponse reviewResponse = reviewFacade.updateReview(reviewId, updateReviewRequest);
         return ResponseEntity.ok(reviewResponse);
     }
