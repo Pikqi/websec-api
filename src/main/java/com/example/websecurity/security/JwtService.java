@@ -41,7 +41,14 @@ public class JwtService {
                 .compact();
     }
 
+    // https://github.com/jwtk/jjwt/tree/0.11.5?tab=readme-ov-file#reading-a-jws
     public boolean isTokenValid(String token, UserDetails userDetails) {
+        try {
+            Jwts.parserBuilder().setSigningKey(getSignInKey()).build().parseClaimsJws(token);
+        } catch (Exception e) {
+            return false;
+        }
+
         final String username = extractUsername(token);
         return username.equals(userDetails.getUsername());
     }
